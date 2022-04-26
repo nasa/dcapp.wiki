@@ -1,4 +1,4 @@
-### Mandatory Prerequisites
+### 2.1 Mandatory Prerequisites
 
 dcapp is designed to run on MacOS and Linux-based machines. Building dcapp requires a compiler that can accommodate the C++11 programming language. For all of the packages described hereafter, be sure to get “development” versions that include header files. These packages must be installed before building or running dcapp:
 
@@ -12,7 +12,7 @@ dcapp is designed to run on MacOS and Linux-based machines. Building dcapp requi
 
 **FreeType2** is a freely available software library for rendering fonts. It is capable of producing high-quality output (glyph images) of most vector and bitmap font formats. It is a standard package on most MacOS and Linux installations, but it can be accessed at http://www.freetype.org if needed.
 
-### Optional Prerequisites
+### 2.2 Optional Prerequisites
 
 If the user wants to use JPEG images in a dcapp display, then they should install either libjpeg or libjpeg-turbo prior to building dcapp.  dcapp will build just fine without one of these packages, but it won’t be able to process JPEG images unless one of the packages is properly installed.
 
@@ -25,6 +25,6 @@ dcapp can be configured to monitor hardware inputs (dials, switches, etc.) via a
 dcapp can also monitor hardware inputs via a Hagstrom device.  This requires the IDF package to be properly built and for the IDF_HOME environment variable to be set.  If IDF_HOME isn’t set, then dcapp will look for the IDF package at the same level in the directory tree as the dcapp package.  If it still can’t find IDF, then IDF functionality will not be available to the user.
 
 
-### Building
+### 2.3 Building
 
 Extract the dcapp package if necessary, cd to the top level of the package, and type “make”.  This should build the dcapp executable within the dcapp.app/Contents/${OSSPEC} subdirectory, where OSSPEC is defined by the returned value of “dcapp.app/Contents/dcapp-config --osspec”.  On MacOS systems, OSSPEC is “MacOS”.  On other systems, it is typically set to a combination of `uname -s` (converted to lower case) followed by an underscore (“_”) followed by `uname -m` (for instance, “linux_x86_64”).  You should then add the returned value of “dcapp.app/Contents/dcapp-config --exepath” to your $PATH environment variable if you intend to launch dcapp from the command line.
