@@ -6,9 +6,9 @@ It is built upon standard UNIX technologies like OpenGL for graphics, libxml2 fo
 
 ### Prerequisites
 
-OpenGL
-libxml2
-FreeType2
+* OpenGL
+* libxml2
+* FreeType2
 
 Note that these packages are standard on most MacOS and Linux installations.
 
