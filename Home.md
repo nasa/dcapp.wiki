@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="https://user-images.githubusercontent.com/78607942/165402071-68e832e6-24db-48bf-8e1c-fb55bd0c3230.png" width="100" height="100" />
+</p>
+
 ### 1.1 Introduction
 
 **dcapp** (pronounced “dee see app”) is a displays and controls software package designed for UNIX platforms, specifically MacOS and Linux. 
