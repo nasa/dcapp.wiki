@@ -236,95 +236,95 @@ The display primitives are the building blocks that define how the individual di
 ##### 4.5.1.1 Container
 |||
 | --- | --- |
-| **Parent** |  |
-| **Children** |  |
-| **Attributes** |  |
-| **Description** |  |
+| **Parent** | Panel, Container, Button, Active, Inactive, On, Transition, Off |
+| **Children** | (display primitives) |
+| **Attributes** | X, Y, OriginX, OriginY, Width, Height, HorizontalAlign, VerticalAlign, VirtualWidth, VirtualHeight, Rotate |
+| **Description** | This redefines the coordinate frame for subsequent primitives by allowing the user to define a box of size Width by Height at position X, Y (with respect to OriginX and OriginY), and aligned by HorizontalAlign and VerticalAlign, within the current coordinate frame.  The new coordinate frame can also be rotated by Rotate degrees from the current coordinate frame, and the new coordinate frame uses VirtualWidth and VirtualHeight to define the width and height of subsequent elements within the new frame. |
 
-##### 4.5.1.
+##### 4.5.1.2 Line
 |||
 | --- | --- |
-| **Parent** |  |
-| **Children** |  |
-| **Attributes** |  |
-| **Description** |  |
+| **Parent** | Panel, Container, Button, Active, Inactive, On, Transition, Off |
+| **Children** | Vertex |
+| **Attributes** | LineWidth, Color, Pattern, Factor |
+| **Description** | This attaches the enclosed “Vertex” primitives to form a single, continuous line with the specified LineWidth and Color. Pattern is an optional 16-bit hexadecimal number used to determine the pixel pattern of the line (e.g. solid [default] = 0xFFFF, dashed = 0xFF00). Factor is an optional multiplier for each bit in the line. For example, scale factor 3 will repeat each bit 3 times before the next bit in the pattern is used (default is 1). |
 
-##### 4.5.1.
+##### 4.5.1.3 Polygon
 |||
 | --- | --- |
-| **Parent** |  |
-| **Children** |  |
-| **Attributes** |  |
-| **Description** |  |
+| **Parent** | Panel, Container, Button, Active, Inactive, On, Transition, Off |
+| **Children** | Vertex, OnPress, OnRelease |
+| **Attributes** | FillColor, LineColor, LineWidth, LinePattern, LineFactor |
+| **Description** | This attaches the enclosed “Vertex” primitives to form a polygon.  The polygon is filled with FillColor and outlined with a line of color LineColor and a width of LineWidth.  If FillColor is not set, then the polygon is not filled.  Likewise, if LineColor and LineWidth are not set, then the polygon is not outlined.  LinePattern is an optional 16-bit hexadecimal number used to determine the pixel pattern of the outline. LineFactor is an optional multiplier for each bit in the outline. Note that this primitive works well for convex polygons, but the behavior for polygons with concave vertices is undefined. |
 
-##### 4.5.1.
+##### 4.5.1.4 Vertex
 |||
 | --- | --- |
-| **Parent** |  |
-| **Children** |  |
-| **Attributes** |  |
-| **Description** |  |
+| **Parent** | Panel, Container, Button, Active, Inactive, On, Transition, Off |
+| **Children** | (none) |
+| **Attributes** | X, Y, OriginX, OriginY |
+| **Description** | This defines the X and Y coordinates (with respect to OriginX and OriginY) of a vertex within a “Line” or “Polygon” primitive. |
 
-##### 4.5.1.
+##### 4.5.1.5 Rectangle
 |||
 | --- | --- |
-| **Parent** |  |
-| **Children** |  |
-| **Attributes** |  |
-| **Description** |  |
+| **Parent** | Panel, Container, Button, Active, Inactive, On, Transition, Off |
+| **Children** | OnPress, OnRelease |
+| **Attributes** | X, Y, OriginX, OriginY, Width, Height, HorizontalAlign, VerticalAlign, Rotate, FillColor, LineColor, LineWidth, LinePattern, LineFactor |
+| **Description** | This renders a rectangle based upon the location, origin, size, alignment, and orientation specified by the user.  The rectangle is filled with FillColor and outlined with a line of color LineColor and a width of LineWidth.  If FillColor is not set, then the rectangle is not filled.  Likewise, if LineColor and LineWidth are not set, then the rectangle is not outlined. LinePattern is an optional 16-bit hexadecimal number used to determine the pixel pattern of the outline. LineFactor is an optional multiplier for each bit in the outline. |
 
-##### 4.5.1.
+##### 4.5.1.6 Circle
 |||
 | --- | --- |
-| **Parent** |  |
-| **Children** |  |
-| **Attributes** |  |
-| **Description** |  |
+| **Parent** | Panel, Container, Button, Active, Inactive, On, Transition, Off |
+| **Children** | OnPress, OnRelease |
+| **Attributes** | X, Y, OriginX, OriginY, HorizontalAlign, VerticalAlign, Radius, Segments, FillColor, LineColor, LineWidth, LinePattern, LineFactor |
+| **Description** | This renders a circle based upon the location, origin, radius, and alignment specified by the user.  The user may also specify the number of straight-line segments used to render the circle via Segments (default is 80).  The circle is filled with FillColor and outlined with a line of color LineColor and a width of LineWidth.  If FillColor is not set, then the circle is not filled.  Likewise, if LineColor and LineWidth are not set, then the circle is not outlined. LinePattern is an optional 16-bit hexadecimal number used to determine the pixel pattern of the outline. LineFactor is an optional multiplier for each bit in the outline. |
 
-##### 4.5.1.
+##### 4.5.1.7 String
 |||
 | --- | --- |
-| **Parent** |  |
-| **Children** |  |
-| **Attributes** |  |
-| **Description** |  |
+| **Parent** | Panel, Container, Button, Active, Inactive, On, Transition, Off |
+| **Children** | (none) |
+| **Attributes** | X, Y, OriginX, OriginY, Rotate, Size, HorizontalAlign, VerticalAlign, Color, BackgroundColor, ShadowOffset, Font, Face, ForceMono, LineColor |
+| **Description** | This renders a character string based on the location, origin, size, alignment, and rotation specified by the user.  The user may also specify the Font and Face.  Note that Font must point to a valid FreeType-accessible font file (most modern font files are FreeType-accessible) via an absolute path or a path relative to the current file.  Different font files offer different options for Face, but typical options include “Bold”, “Italic”, etc., and if Face is not specified, the default face for the font is used.  The ForceMono optional flag accommodates three possible values: “Numeric”, “Alphanumeric”, or “All”.  This allows the user to render some or all of the characters in a variable-width font as fixed width.  The user may specify font Color with an optional BackgroundColor, and ShadowOffset allows the user to specify the offset of a shadow to be rendered behind the font (no shadow is rendered if ShadowOffset is not set).  The content of this element is the string to be rendered, and it may contain static text, variable text, or both.  dcapp variables may be accessed using the ampersand: “@MyVar”, as well as an optional C-format specifier contained within parentheses:  “@MyVar(%.2f)”.  The user may also specify an UpdateRate, in seconds, which reduces the rate at which data is rendered to the screen, thereby eliminating unnecessarily fast updates that are difficult to read.  The user may also specify a ZeroTrim value.  If the absolute value of the data to be displayed is below this threshold, it will display as “0”.  This can eliminate things like “-0” or unrealistically small numbers on the display. |
 
-##### 4.5.1.
+##### 4.5.1.8 Image
 |||
 | --- | --- |
-| **Parent** |  |
-| **Children** |  |
-| **Attributes** |  |
-| **Description** |  |
+| **Parent** | Panel, Container, Button, Active, Inactive, On, Transition, Off |
+| **Children** | OnPress, OnRelease |
+| **Attributes** | X, Y, OriginX, OriginY, Width, Height, HorizontalAlign, VerticalAlign, Rotate, File |
+| **Description** | This renders an image based on the location, origin, size, alignment, and rotation specified by the user.  The File element must point to a graphical file in a format usable by dcapp (see section 5.3) via an absolute path or a path relative to the current file.  If the File element isn’t specified, the path to the graphical file may be specified within the content of this element, but this is a deprecated capability. |
 
-##### 4.5.1.
+##### 4.5.1.9 PixelStream
 |||
 | --- | --- |
-| **Parent** |  |
-| **Children** |  |
-| **Attributes** |  |
-| **Description** |  |
+| **Parent** | Panel, Container, Button, Active, Inactive, On, Transition, Off |
+| **Children** | (none) |
+| **Attributes** | X, Y, OriginX, OriginY, Width, Height, HorizontalAlign, VerticalAlign, Rotate, Protocol, Host, Port, Path, SharedMemoryKey, File, TestPattern |
+| **Description** | This renders a dynamic image based on the location, origin, size, alignment, and rotation specified by the user.  The dynamic image must be generated by a separate package running a compatible PixelStream writer.  Protocol is either “File”, “MJPEG”, “TCP”, or “VSM” (“File” is typically best if the writer is on the same computer as dcapp, and “MJPEG” is typically best if the writer is on a remote computer.  “VSM” is designed specifically for use with the video stream manager (VSM) application).  Note that “MJPEG” and “VSM” only work IF the user has installed libjpeg (or libjpeg-turbo) and curl on their computer.  For “File”, the user must specify a SharedMemoryKey, which provides shared memory space for hand-shaking, and a File, which provides disk space containing image RGB information, that matches those settings for the writer.  For “MJPEG” or “TCP”, the user must provide the name of the remote Host (default is “localhost”) and the Port number (default for “MJPEG” is “80”) used by the PixelStream writer.  Also for “MJPEG” the user may specify a Path in addition to Host and Port.  “VSM” requires the user to specify a Host and Port for the VSM application as well as Camera, which specifies the name of the camera to be requested from VSM (this is typically a variable name).  A user may also specify a Path for VSM that overrides the default path passed back by VSM.  If the user specifies a TestPattern file in a graphical format usable by dcapp (see section 5.3) via an absolute path or a path relative to the current file, then the image associated with this file will be displayed if the PixelStream is not currently connected to a PixelStream source. |
 
-##### 4.5.1.
+##### 4.5.1.10 UPSMap
 |||
 | --- | --- |
-| **Parent** |  |
-| **Children** |  |
-| **Attributes** |  |
-| **Description** |  |
+| **Parent** | Panel, Container, Button, Active, Inactive, On, Transition, Off |
+| **Children** | Textures, Points, MapTexture, MapImage, MapString |
+| **Attributes** | X, Y, Latitude, Longitude, PolarAxisOffset, LatOrigin, LatOuter, Zoom, Width, Height, HorizontalAlign, VerticalAlign, EnableIcon, EnableTrail, TrailColor, TrailWidth, FnClearTrail, TrailResolution, EnableInverseTheta, IconFile, IconWidth, IconHeight, IconRotationOffset, ZoneLon1, ZoneLat1, … ZonLon4, ZoneLat4, Yaw, YawOffset, EnableCircularMap, EnableTrackUp |
+| **Description** | This renders a UPS map based on the location, origin, size, alignment, and rotation specified by the user.  The File element must point to a graphical file in a format usable by dcapp (see section 5.3) via an absolute path or a path relative to the current file.  If the File element isn’t specified, the path to the graphical file may be specified within the content of this element, but this is a deprecated capability. Latitude and Longitude are the current position on the map being rendered. PolarAxisOffset specifies the longitude at which the polar axis is set. LatOrigin and LatOuter specify the latitude range of the map. EnableIcon and EnableTrail enable a positional icon and trail showing the current position and traverse path. FnClearTrail clears the trail through incrementing the an integer. TrailResolution is a value which increases the resolution with a smaller value (0..1). EnableInverseTheta inverts the direction in which the longitude increases. IconFile allows the user to specify a custom positional icon image. IconRotationOffset allows the user to rotate the image to align with the traverse path. ZoneLonN and ZoneLatN creates a custom quadrilateral zone rendered on the map. Yaw and Yawoffset are used as a variable input to set the yaw orientation of the user, instead of backtracking latlong. EnableTrackUp positions the user so they are always facing up, and the map rotates underneath.<br>Textures is a child consisting of MapTexture elements, which allows the user to set multiple map textures to change between. Points consist of MapImage and MapString elements, both of which allow the user to specify images and strings at a latlong to render graphics within the map. See samples/maps/maps.xml for an example. |
 
-##### 4.5.1.
+##### 4.5.1.11 UTMMap
 |||
 | --- | --- |
-| **Parent** |  |
-| **Children** |  |
-| **Attributes** |  |
-| **Description** |  |
+| **Parent** | Panel, Container, Button, Active, Inactive, On, Transition, Off |
+| **Children** | Textures, Points, MapTexture, MapImage, MapString |
+| **Attributes** | X, Y, Latitude, Longitude, LonMin, LonMax, LatMin, LatMax, Zoom, Width, Height, HorizontalAlign, VerticalAlign, EnableIcon, EnableTrail, TrailColor, TrailWidth, FnClearTrail, TrailResolution, IconFile, IconWidth, IconHeight, IconRotationOffset, ZoneLon1, ZoneLat1, … ZonLon4, ZoneLat4 |
+| **Description** | This renders a UTM map based on the location, origin, size, alignment, and rotation specified by the user.  The File element must point to a graphical file in a format usable by dcapp (see section 5.3) via an absolute path or a path relative to the current file.  If the File element isn’t specified, the path to the graphical file may be specified within the content of this element, but this is a deprecated capability. Latitude and Longitude are the current position on the map being rendered LatMin, LatMax, LonMin, LonMax, specify the bounds of the latlong of the map. EnableIcon and EnableTrail enable a positional icon and trail showing the current position and traverse path. FnClearTrail clears the trail through incrementing the an integer. TrailResolution is a value which increases the resolution with a smaller value (0..1). IconFile allows the user to specify a custom positional icon image. IconRotationOffset allows the user to rotate the image to align with the traverse path. ZoneLonN and ZoneLatN creates a custom quadrilateral zone rendered on the map. Yaw and Yawoffset are used as a variable input to set the yaw orientation of the user, instead of backtracking latlong. EnableTrackUp positions the user so they are always facing up, and the map rotates underneath.<br>Textures is a child consisting of MapTexture elements, which allows the user to set multiple map textures to change between. Points consist of MapImage and MapString elements, both of which allow the user to specify images and strings at a latlong to render graphics within the map. See samples/maps/maps.xml for an example |
 
-##### 4.5.1.
+##### 4.5.1.12 ADI
 |||
 | --- | --- |
-| **Parent** |  |
-| **Children** |  |
-| **Attributes** |  |
-| **Description** |  |
+| **Parent** | Panel, Container, Button, Active, Inactive, On, Transition, Off |
+| **Children** | (none) |
+| **Attributes** | X, Y, OriginX, OriginY, Width, Height, HorizontalAlign, VerticalAlign, OuterRadius, BallRadius, ChevronWidth, ChevronHeight, BallFile, CoverFile, Roll, Pitch, Yaw, RollError, PitchError, YawError, RollRate, PitchRate, YawRate, RateMax, NeedleColor, HideNeedles, HideRateIndicators, RateIndicatorColor |
+| **Description** | This renders an attitude direction indicator (ADI), or 8-ball, used in flying vehicles to show attitude (pitch/yaw/roll) information.  It is rendered with the location, origin, size, and alignment information provided by the user.  The user may also customize OuterRadius, BallRadius, ChevronWidth, and ChevronHeight.  BallFile and CoverFile allow the user to specify an image to overlay on the 8-ball and an image for the instrument face.  Roll, Pitch, Yaw, RollError, PitchError, and YawError point to variables used to drive the information on the ADI. Optionally, RollRate, PitchRate, and YawRate can be used to drive rate indicators on the outside of the ball. NeedleColor and RateIndicatorColor may be used to customize the color of the markers. |
