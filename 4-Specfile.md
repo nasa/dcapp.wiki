@@ -1,6 +1,7 @@
 ### 4.1 Root Element
 
 #### 4.1.1 DCAPP
+
 |||
 | --- | --- |
 | **Parent** | (none) |
@@ -13,12 +14,14 @@
 These elements may appear anywhere within the dcapp specfile, and they may be embedded within any element that allows children.
 
 #### 4.2.1 Dummy
+
+This element does nothing besides allowing the user to group sub-elements.  This is potentially useful when using XML’s <xi:include> element, which requires included files to be “well-formed”, which means, among other things, that the file must contain only one element at its root level.
+
 |||
 | --- | --- |
 | **Parent** | (any) |
 | **Children** | (any) |
 | **Attributes** | (none) |
-| **Description** | This element does nothing besides allowing the user to group sub-elements.  This is potentially useful when using XML’s <xi:include> element, which requires included files to be “well-formed”, which means, among other things, that the file must contain only one element at its root level. |
 
 #### 4.2.2 Include
 |||
@@ -82,3 +85,116 @@ These elements typically appear near the top of the dcapp specfile.  They define
 | **Attributes** | Name |
 | **Description** | This allows a user to create a constant that can be accessed subsequently within the specfile.  This is handy for setting values that are used frequently throughout the display.  For instance, the user may set:<br>`<Constant Name=”FontSize”>24</Constant>`<br>The pre-processor will then replace all instances of “#FontSize” in the rest of the specfile with “24”.|
 
+##### 4.3.1.2 Variable
+|||
+| --- | --- |
+| **Parent** | DCAPP |
+| **Children** | (none) |
+| **Attributes** | Type, InitialValue |
+| **Description** | This allows a user to create a variable that can be accessed subsequently within the specfile.  The Type must be either “Decimal”, “Integer”, or “String” (note that “Float” is a valid but deprecated type that is functionally identical to “Decimal”).  For instance, the user may set:<br>`<Variable Type=”Integer”>MyVar</Variable>`<br>Any subsequent elements may then use the associated value by specifying a value of “@MyVar”.  Note that if InitialValue is not specified, the default value is 0 for decimal and integer parameters and an empty string (“”) for string parameters.|
+
+##### 4.3.1.3 Style
+|||
+| --- | --- |
+| **Parent** | DCAPP |
+| **Children** | (any) |
+| **Attributes** | Name |
+| **Description** | This allows a user to define a style, which defines attributes for any element that is used subsequently within the specfile. For instance, the user may set:<br>`<Style Name=”mystyle”>`<br><code>&nbsp;&nbsp;<String Size=”28” Color=”0 0 1”/></code><br>`</Style>`<br>Then, a subsequent “String” element that uses “mystyle” (<String style=”mystyle”…) will be blue and use a font size of 28 by default.  Note that multiple elements may be defined within a single “Style” element.|
+
+##### 4.3.1.4 Defaults
+|||
+| --- | --- |
+| **Parent** | DCAPP |
+| **Children** | (any) |
+| **Attributes** | (none) |
+| **Description** | This allows a user to define default attributes for any element that is used subsequently within the specfile.  For instance, the user may set:<br>`<Defaults>`<br><code>&nbsp;&nbsp;<Rectangle LineWidth=”2” LineColor=”1 0 0”/></code><br>`</Defaults>`<br>Then, all subsequent “Rectangle” elements will be rendered with a red line that is 2 pixels thick by default.  Note that multiple elements may be defined within a single “Defaults” element. |
+
+#### 4.3.2 Input/Output Elements
+
+##### 4.3.2.1 TrickIO
+|||
+| --- | --- |
+| **Parent** | DCAPP |
+| **Children** | FromTrick, ToTrick |
+| **Attributes** | Host, Port, DataRate, DisconnectAction |
+| **Description** | This construct specifies communication between dcapp and the Trick variable server.  _Host_ specifies the hostname upon which the Trick simulation is executing.  If not specified, the default value is the hostname of the machine upon which dcapp is executing.  _Port_ specifies the port over which communication with the Trick variable server takes place.  If not specified, the default value is 7000.  _DataRate_ specifies the data rate (in seconds) at which Trick will attempt to communicate with dcapp.  If not specified, the default value is 1 second.  _DisconnectAction_ defines the action that dcapp takes if it loses connection with Trick.  Options are “Terminate” or “Reconnect”, with “Terminate” being the default action if none is specified.  Note that the values for Host and Port may be overridden by the command-line arguments outlined in section 3. |
+
+##### 4.3.2.2 FromTrick
+|||
+| --- | --- |
+| **Parent** | TrickIO |
+| **Children** | TrickVariable |
+| **Attributes** | (none) |
+| **Description** | This contains a list of the “TrickVariable” elements that are used to over-write dcapp data with data from the attached Trick simulation. |
+
+##### 4.3.2.3 ToTrick
+|||
+| --- | --- |
+| **Parent** | DCAPP |
+| **Children** | TrickIO |
+| **Attributes** | TrickVariable |
+| **Description** | This contains a list of the “TrickVariable” elements that are used to over-write Trick simulation data with data from dcapp. |
+
+##### 4.3.2.4 TrickVariable
+|||
+| --- | --- |
+| **Parent** | FromTrick, ToTrick |
+| **Children** | (none) |
+| **Attributes** | Name, Units |
+| **Description** | This element attaches a dcapp “Variable” to the variable in the attached Trick simulation defined by Name.  The user may optionally define the Units of the data within dcapp, which the Trick variable server will use to convert the data, if necessary.  The Units must be a unit string recognizable by Trick.  For instance: <br>`<TrickVariable Name="trickobj.var">MyVar</TrickVariable>` |
+
+##### 4.3.2.5 EdgeIO
+|||
+| --- | --- |
+| **Parent** | DCAPP |
+| **Children** | FromEdge, ToEdge |
+| **Attributes** | Host, Port, DataRate |
+| **Description** | This construct specifies communication between dcapp and EDGE via EDGE’s remote commanding server server.  Host specifies the hostname upon which EDGE is executing.  If not specified, the default value is the hostname of the machine upon which dcapp is executing.  Port specifies the port over which communication with EDGE takes place.  If not specified, the default value is 5451.  DataRate specifies the data rate (in seconds) at which EDGE will be polled by dcapp.  If not specified, the default value is 1 second. |
+
+##### 4.3.2.6 FromEdge
+|||
+| --- | --- |
+| **Parent** | EdgeIO |
+| **Children** | EdgeVariable |
+| **Attributes** | (none) |
+| **Description** | This contains a list of the “EdgeVariable” elements that are used to over-write dcapp data with data from the attached EDGE instance.  For instance:<br>`<EdgeVariable RcsCommand="doug.node Light set –lit_int">LightCmd</EdgeVariable>`|
+
+##### 4.3.2.7 ToEdge
+|||
+| --- | --- |
+| **Parent** | EdgeIO |
+| **Children** | EdgeVariable |
+| **Attributes** | (none) |
+| **Description** | This contains a list of the “EdgeVariable” elements that are used to over-write EDGE data with data from dcapp. |
+
+##### 4.3.2.8 EdgeVariable
+|||
+| --- | --- |
+| **Parent** | FromEdge, ToEdge |
+| **Children** | (none) |
+| **Attributes** | RcsCommand |
+| **Description** | This element attaches a dcapp “Variable” to the variable in the attached EDGE instance defined by RcsCommand. |
+
+##### 4.3.2.9 CAN
+|||
+| --- | --- |
+| **Parent** | DCAPP |
+| **Children** | (none) |
+| **Attributes** | Network, ButtonID, ControlID |
+| **Description** | This element assigns bezel keys to data associated with a CAN bus based upon Network, ButtonID, and ControlID of the unit associated with this instance of dcapp.  The bezel keys are processed via the “Button” and/or “BezelEvent” elements. |
+
+##### 4.3.2.10 UEI
+|||
+| --- | --- |
+| **Parent** | DCAPP |
+| **Children** | (none) |
+| **Attributes** | Port, BezelID |
+| **Description** | This element assigns bezel keys to data associated with a UEI controller based upon the Port of the UEI and the BezelID of the unit associated with this instance of dcapp.  The bezel keys are processed via the “Button” and/or “BezelEvent” elements. |
+
+##### 4.3.2.11 Hagstrom
+|||
+| --- | --- |
+| **Parent** | DCAPP |
+| **Children** | (none) |
+| **Attributes** | SerialNumber |
+| **Description** | This element assigns bezel keys to data associated with a Hagstrom device.  The user may specify a SerialNumber of the Hagstrom device it wants to associate with in case multiple devices are connected to the computer.  If SerialNumber isn’t specified, then dcapp will attach to the first Hagstrom device it discovers.  The bezel keys are processed via the “Button” and/or “BezelEvent” elements. |
