@@ -198,3 +198,133 @@ These elements typically appear near the top of the dcapp specfile.  They define
 | **Children** | (none) |
 | **Attributes** | SerialNumber |
 | **Description** | This element assigns bezel keys to data associated with a Hagstrom device.  The user may specify a SerialNumber of the Hagstrom device it wants to associate with in case multiple devices are connected to the computer.  If SerialNumber isn’t specified, then dcapp will attach to the first Hagstrom device it discovers.  The bezel keys are processed via the “Button” and/or “BezelEvent” elements. |
+
+#### 4.3.3 Logic Element
+
+##### 4.3.3.1 DisplayLogic
+|||
+| --- | --- |
+| **Parent** | DCAPP |
+| **Children** | (none) |
+| **Attributes** | (none) |
+| **Description** | The content of this element specifies a shared object file to be linked into dcapp at execution time.  See section 5.3 for more information about the format and content of this file. |
+
+### 4.4 Display Setup
+
+##### 4.4.1 Window
+|||
+| --- | --- |
+| **Parent** | DCAPP |
+| **Children** | Panel |
+| **Attributes** | X, Y, Width, Height, FullScreen, ActiveDisplay, ForceUpdate |
+| **Description** | This defines the position (X and Y) and size (Width and Height) of the window containing the dcapp displays.  If FullScreen is set to “true”, “yes”, or “on”, the window will be rendered full screen regardless of X, Y, Width, and Height settings.  The ActiveDisplay attribute allows the user to assign a variable to determine which display is active at any given time.  If the value of this variable corresponds to the DisplayIndex of a given panel (see below), then that panel becomes the active display.  By default, dcapp only updates when it senses an event (a mouse event, input data change, etc.), but the user may set ForceUpdate to specify an interval, in seconds, after which dcapp will automatically update. |
+
+##### 4.4.2 Panel
+|||
+| --- | --- |
+| **Parent** | Window |
+| **Children** | (display primitives) |
+| **Attributes** | DisplayIndex, BackgroundColor, VirtualWidth, VirtualHeight |
+| **Description** | This contains all of the display primitives for a given display panel.  The DisplayIndex attribute is used to define when this display is the active display.  BackgroundColor specifies the background color for the panel.  See section 5.1 for information on specifying color.  If not specified, the default color is black (“0 0 0”).  VirtualWidth and VirtualHeight define the user-specified geometry of the display panel, which is used to render the position and size of the display primitives.  If not specified, the default geometry is 100x100 units. |
+
+### 4.5 Display Primitives
+
+The display primitives are the building blocks that define how the individual display panels look, feel, and react to user input.  They are grouped into two primary classifications:  visual primitives, which are primitives that render data to the screen, and event primitives, which are primitives that handle user input.
+
+#### 4.5.1 Visual Primitives
+
+##### 4.5.1.1 Container
+|||
+| --- | --- |
+| **Parent** |  |
+| **Children** |  |
+| **Attributes** |  |
+| **Description** |  |
+
+##### 4.5.1.
+|||
+| --- | --- |
+| **Parent** |  |
+| **Children** |  |
+| **Attributes** |  |
+| **Description** |  |
+
+##### 4.5.1.
+|||
+| --- | --- |
+| **Parent** |  |
+| **Children** |  |
+| **Attributes** |  |
+| **Description** |  |
+
+##### 4.5.1.
+|||
+| --- | --- |
+| **Parent** |  |
+| **Children** |  |
+| **Attributes** |  |
+| **Description** |  |
+
+##### 4.5.1.
+|||
+| --- | --- |
+| **Parent** |  |
+| **Children** |  |
+| **Attributes** |  |
+| **Description** |  |
+
+##### 4.5.1.
+|||
+| --- | --- |
+| **Parent** |  |
+| **Children** |  |
+| **Attributes** |  |
+| **Description** |  |
+
+##### 4.5.1.
+|||
+| --- | --- |
+| **Parent** |  |
+| **Children** |  |
+| **Attributes** |  |
+| **Description** |  |
+
+##### 4.5.1.
+|||
+| --- | --- |
+| **Parent** |  |
+| **Children** |  |
+| **Attributes** |  |
+| **Description** |  |
+
+##### 4.5.1.
+|||
+| --- | --- |
+| **Parent** |  |
+| **Children** |  |
+| **Attributes** |  |
+| **Description** |  |
+
+##### 4.5.1.
+|||
+| --- | --- |
+| **Parent** |  |
+| **Children** |  |
+| **Attributes** |  |
+| **Description** |  |
+
+##### 4.5.1.
+|||
+| --- | --- |
+| **Parent** |  |
+| **Children** |  |
+| **Attributes** |  |
+| **Description** |  |
+
+##### 4.5.1.
+|||
+| --- | --- |
+| **Parent** |  |
+| **Children** |  |
+| **Attributes** |  |
+| **Description** |  |
