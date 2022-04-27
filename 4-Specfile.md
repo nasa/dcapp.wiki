@@ -328,3 +328,101 @@ The display primitives are the building blocks that define how the individual di
 | **Children** | (none) |
 | **Attributes** | X, Y, OriginX, OriginY, Width, Height, HorizontalAlign, VerticalAlign, OuterRadius, BallRadius, ChevronWidth, ChevronHeight, BallFile, CoverFile, Roll, Pitch, Yaw, RollError, PitchError, YawError, RollRate, PitchRate, YawRate, RateMax, NeedleColor, HideNeedles, HideRateIndicators, RateIndicatorColor |
 | **Description** | This renders an attitude direction indicator (ADI), or 8-ball, used in flying vehicles to show attitude (pitch/yaw/roll) information.  It is rendered with the location, origin, size, and alignment information provided by the user.  The user may also customize OuterRadius, BallRadius, ChevronWidth, and ChevronHeight.  BallFile and CoverFile allow the user to specify an image to overlay on the 8-ball and an image for the instrument face.  Roll, Pitch, Yaw, RollError, PitchError, and YawError point to variables used to drive the information on the ADI. Optionally, RollRate, PitchRate, and YawRate can be used to drive rate indicators on the outside of the ball. NeedleColor and RateIndicatorColor may be used to customize the color of the markers. |
+
+#### 4.5.2 Event Primitives
+
+##### 4.5.2.1 Button
+|||
+| --- | --- |
+| **Parent** | Panel, Container |
+| **Children** | Active, Inactive, On, Transition, Off, OnPress, OnRelease, (display primitives) |
+| **Attributes** | X, Y, OriginX, OriginY, Width, Height, HorizontalAlign, VerticalAlign, Rotate, Type, Key, KeyASCII, BezelKey, Variable, On, Off, SwitchVariable, SwitchOn, SwitchOff, IndicatorVariable, IndicatorOn, ActiveVariable, ActiveOn |
+| **Description** |  |
+
+##### 4.5.2.2 Active
+|||
+| --- | --- |
+| **Parent** | Button |
+| **Children** | (display primitives) |
+| **Attributes** | (none) |
+| **Description** | This contains a list of primitives to be rendered when a Button is in the “active” state (when ActiveVariable is set to the ActiveOn value). |
+
+##### 4.5.2.3 Inactive
+|||
+| --- | --- |
+| **Parent** | Button |
+| **Children** | (display primitives) |
+| **Attributes** | (none) |
+| **Description** | This contains a list of primitives to be rendered when a Button is in the “inactive” state (when ActiveVariable is not set to the ActiveOn value). |
+
+##### 4.5.2.4 On
+|||
+| --- | --- |
+| **Parent** | Button |
+| **Children** | (display primitives) |
+| **Attributes** | (none) |
+| **Description** | This contains a list of primitives to be rendered when a Button is in the “on” state (when IndicatorVariable is set to the IndicatorOn value). |
+
+##### 4.5.2.5 Transition
+|||
+| --- | --- |
+| **Parent** | Button |
+| **Children** | (display primitives) |
+| **Attributes** | (none) |
+| **Description** | This contains a list of primitives to be rendered when a Button is in the “transition” state (when IndicatorVariable and SwitchVariable are in different states). |
+
+##### 4.5.2.6 Off
+|||
+| --- | --- |
+| **Parent** | Button |
+| **Children** | (display primitives) |
+| **Attributes** | (none) |
+| **Description** | This contains a list of primitives to be rendered when a Button is in the “off” state (when IndicatorVariable is not set to the IndicatorOn value). |
+
+##### 4.5.2.7 MouseMotion
+|||
+| --- | --- |
+| **Parent** | Panel, Container |
+| **Children** | (none) |
+| **Attributes** | XVariable, YVariable |
+| **Description** | This element provides the user with the current X and Y position of the mouse within the context of the Panel or Container within which it exists.  Note that if this element is active, it will sense any mouse motion as an event, which will trigger a display update, which can be computationally expensive. |
+
+##### 4.5.2.8 MouseEvent
+|||
+| --- | --- |
+| **Parent** | Panel, Container |
+| **Children** | OnPress, OnRelease, Set, If, Animation |
+| **Attributes** | X, Y, OriginX, OriginY, Width, Height, HorizontalAlign, VerticalAlign |
+| **Description** | This element sets up a listener to react when the mouse is pressed or released in a bounding volume specified by this element’s attributes.  The listener then executes the elements contained within its “OnPress” and “OnRelease” elements.  If there is no “OnPress” or “OnRelease” sub-element defined, the contents of this element are assumed to be contained within a virtual “OnPress” element. |
+
+##### 4.5.2.9 KeyboardEvent
+|||
+| --- | --- |
+| **Parent** | Panel, Container |
+| **Children** | OnPress, OnRelease, Set, If, Animation |
+| **Attributes** | Key, KeyASCII |
+| **Description** | This element sets up a listener to react when a specified key on a keyboard is pressed or released.  The key can be specified either with Key (for instance “a”, “b”, “Q”, “3”, “$”, etc.) or with KeyASCII if the user wishes to specify a key that is not easily specifiable in an XML file (for instance, “8” to represent the “backspace” key).  The listener then executes the elements contained within its “OnPress” and “OnRelease” elements.  If there is no “OnPress” or “OnRelease” sub-element defined, the contents of this element are assumed to be contained within a virtual “OnPress” element. |
+
+##### 4.5.2.10 BezelEvent
+|||
+| --- | --- |
+| **Parent** | Panel, Container |
+| **Children** | OnPress, OnRelease, Set, If, Animation |
+| **Attributes** | Key |
+| **Description** | This element sets up a listener to react when a specified bezel Key is pressed or released.  The listener then executes the elements contained within its “OnPress” and “OnRelease” elements.  If there is no “OnPress” or “OnRelease” sub-element defined, the contents of this element are assumed to be contained within a virtual “OnPress” element. |
+
+##### 4.5.2.11 OnPress
+|||
+| --- | --- |
+| **Parent** | Button, MouseEvent, KeyboardEvent, BezelEvent |
+| **Children** | Set, If, Animation |
+| **Attributes** | (none) |
+| **Description** | This element defines a list of actions to take if the parent element senses a “press” condition. |
+
+##### 4.5.2.12 OnRelease
+|||
+| --- | --- |
+| **Parent** | Button, MouseEvent, KeyboardEvent, BezelEvent |
+| **Children** | Set, If, Animation |
+| **Attributes** | (none) |
+| **Description** | This element defines a list of actions to take if the parent element senses a “release” condition. |
