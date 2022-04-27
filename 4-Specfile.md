@@ -67,3 +67,18 @@ These elements may appear anywhere within the dcapp specfile, and they may be em
 | **Children** | Set, If |
 | **Attributes** | Duration |
 | **Description** | For each embedded “Set” element, this takes a snapshot of the current value and gradually sets it to the specified value over the course of the specified Duration.  This is done linearly over each execution of dcapp until Duration is reached, at which point this element goes dormant until it is invoked again. |
+
+### 4.3 Initialization Elements
+
+These elements typically appear near the top of the dcapp specfile.  They define the behavior of subsequent elements within the specfile.
+
+#### 4.3.1 Settings Elements
+
+##### 4.3.1.1 Constant
+|||
+| --- | --- |
+| **Parent** | DCAPP |
+| **Children** | (none) |
+| **Attributes** | Name |
+| **Description** | This allows a user to create a constant that can be accessed subsequently within the specfile.  This is handy for setting values that are used frequently throughout the display.  For instance, the user may set:<br>`<Constant Name=”FontSize”>24</Constant>`<br>The pre-processor will then replace all instances of “#FontSize” in the rest of the specfile with “24”.|
+
