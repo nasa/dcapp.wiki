@@ -55,6 +55,14 @@ This element does nothing besides allowing the user to group sub-elements.  This
 | **Attributes** | (none) |
 | **Description** | This element simply encloses sub-elements that are to be processed if the logic of the encompassing “If” element resolves to “false”. |
 
+#### Blink
+|||
+| --- | --- |
+| **Parent** | (any) |
+| **Children** | (any) |
+| **Attributes** | Frequency, DutyCycle, Duration, FnStartBlink |
+| **Description** | This element blinks child elements at a given rate. Frequency is the frequency (Hz) at which elements blink. DutyCycle is the on/off period the elements are on per frequency cycle (0..1). Duration is the length in seconds that the blinking occurs before ending. FnStartBlink is the variable used to start the blinking, OR to stop the blinking if the duration is set to -1 (infinite).
+
 #### Set
 |||
 | --- | --- |
