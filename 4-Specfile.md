@@ -63,6 +63,30 @@ This element does nothing besides allowing the user to group sub-elements.  This
 | **Attributes** | Frequency, DutyCycle, Duration, FnStartBlink |
 | **Description** | This element blinks child elements at a given rate. Frequency is the frequency (Hz) at which elements blink. DutyCycle is the on/off period the elements are on per frequency cycle (0..1). Duration is the length in seconds that the blinking occurs before ending. FnStartBlink is the variable used to start the blinking, OR to stop the blinking if the duration is set to -1 (infinite).
 
+#### Mask
+|||
+| --- | --- |
+| **Parent** | (any) |
+| **Children** | Stencil, Projection |
+| **Attributes** | (none) |
+| **Description** | This element allows the user to draw child elements inside a custom stencil, so that primitives inside do not render outside of the stencil, regardless of those primitives' positions. The custom shape to draw into are all elements within the "Stencil" child. The elements to draw within that stencil go into "Projection".
+
+#### Stencil
+|||
+| --- | --- |
+| **Parent** | Mask |
+| **Children** | (any) |
+| **Attributes** | (none) |
+| **Description** | This element simply encloses sub-elements that are to draw the stencil pattern used in the parent "Mask" primitive. |
+
+#### Projection
+|||
+| --- | --- |
+| **Parent** | Mask |
+| **Children** | (any) |
+| **Attributes** | (none) |
+| **Description** | This element simply encloses sub-elements that are to draw the projected graphics used in the parent "Mask" primitive. |
+
 #### Set
 |||
 | --- | --- |
