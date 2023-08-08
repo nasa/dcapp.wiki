@@ -155,7 +155,7 @@ These elements typically appear near the top of the dcapp specfile.  They define
 |||
 | --- | --- |
 | **Parent** | TrickIO |
-| **Children** | TrickVariable |
+| **Children** | TrickVariable, TrickMethod |
 | **Attributes** | (none) |
 | **Description** | This contains a list of the “TrickVariable” elements that are used to over-write dcapp data with data from the attached Trick simulation. |
 
@@ -174,6 +174,14 @@ These elements typically appear near the top of the dcapp specfile.  They define
 | **Children** | (none) |
 | **Attributes** | Name, Units |
 | **Description** | This element attaches a dcapp “Variable” to the variable in the attached Trick simulation defined by Name.  The user may optionally define the Units of the data within dcapp, which the Trick variable server will use to convert the data, if necessary.  The Units must be a unit string recognizable by Trick.  For instance: <br>`<TrickVariable Name="trickobj.var">MyVar</TrickVariable>` |
+
+##### TrickMethod
+|||
+| --- | --- |
+| **Parent** | ToTrick |
+| **Children** | TrickMethodParameter |
+| **Attributes** | Variable, Name |
+| **Description** | This element attaches a dcapp “Variable” to a model method in the attached Trick simulation defined by the Name. The function can call optional parameters using any number of child "TrickMethodParameter" elements.
 
 ##### EdgeIO
 |||
